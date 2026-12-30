@@ -19,6 +19,12 @@
 
 Lint は未設定です。
 
+## 公開(GitHub Pages)
+
+- `main` にプッシュすると、`.github/workflows/deploy.yml` がテストとビルドをして公開します。プッシュした内容はそのまま公開されます。
+- 公開先: https://bvtuex.github.io/task-board/
+- ビルド時のパスは `vite.config.js` の `base` で指定しています。リポジトリ名を変えたら合わせて変更してください。
+
 ## 会話とドキュメント
 
 - ユーザーへの返答、ドキュメント、コミットメッセージは日本語で書いてください。
