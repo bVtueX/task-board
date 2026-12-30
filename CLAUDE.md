@@ -6,9 +6,35 @@
 
 - プロジェクト名: task-board(タスクボード)
 - 内容: タスクの追加、完了・未完了の切り替え、削除ができるタスクボード。完了済みはグレーで表示します。
-- 技術構成: React 18 + Vite 5(JavaScript)。テストは Vitest と Testing Library。
 - データはブラウザの localStorage(キー: `task-board.tasks`)に保存します。
 - 構成: `src/App.jsx`(画面と処理)、`src/index.css`(スタイル)、`src/App.test.jsx`(テスト)、`src/main.jsx`(起点)
+
+## 技術スタック
+
+| 分類 | 使用技術 |
+|---|---|
+| 言語 | JavaScript(JSX、ES Modules)。TypeScript は未使用 |
+| UI | React 18(関数コンポーネントとフック) |
+| 状態管理 | `useState` / `useEffect`(外部ライブラリなし) |
+| ビルド | Vite 5 |
+| スタイル | 素の CSS(`src/index.css`) |
+| データ保存 | localStorage |
+| テスト | Vitest 2 + Testing Library + jsdom |
+| パッケージ管理 | npm |
+| デプロイ | GitHub Actions(Node.js 22)+ GitHub Pages |
+
+## コンポーネントの命名規約
+
+| 対象 | 規約 | 例 |
+|---|---|---|
+| コンポーネント名 | PascalCase | `App` |
+| コンポーネントのファイル | コンポーネント名と同じ名前の `.jsx`。1ファイルに1コンポーネントを `export default` する | `App.jsx` |
+| テストファイル | 対象と同じ名前に `.test.jsx` を付けて、同じフォルダに置く | `App.test.jsx` |
+| 状態と更新関数 | camelCase。更新関数は `set` + 状態名 | `tasks` / `setTasks` |
+| 操作の関数 | 動詞 + 対象 | `addTask`、`toggleTask`、`deleteTask` |
+| 読み込み・判定の関数 | `load` / `is` で始める | `loadTasks`、`isTask` |
+| 定数 | UPPER_SNAKE_CASE | `STORAGE_KEY` |
+| CSS クラス | kebab-case | `add-form`、`task-list` |
 
 ## コマンド
 
@@ -22,8 +48,11 @@ Lint は未設定です。
 ## 公開(GitHub Pages)
 
 - `main` にプッシュすると、`.github/workflows/deploy.yml` がテストとビルドをして公開します。プッシュした内容はそのまま公開されます。
-- 公開先: https://bvtuex.github.io/task-board/
 - ビルド時のパスは `vite.config.js` の `base` で指定しています。リポジトリ名を変えたら合わせて変更してください。
+
+## デプロイ先
+
+https://bvtuex.github.io/task-board/
 
 ## 会話とドキュメント
 
