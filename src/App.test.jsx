@@ -2,7 +2,10 @@ import { afterEach, expect, test } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import App from './App.jsx';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
 
 const add = (title) => {
   fireEvent.change(screen.getByRole('textbox'), { target: { value: title } });
@@ -41,4 +44,29 @@ test('選んだタスクだけを削除する', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Aを削除' }));
   expect(screen.queryByRole('checkbox', { name: 'A' })).toBeNull();
   expect(screen.getByRole('checkbox', { name: 'B' })).toBeTruthy();
+});
+
+test('再読み込みしても、追加・完了・削除の結果が残る', () => {
+  const first = render(<App />);
+  add('A');
+  add('B');
+  fireEvent.click(screen.getByRole('checkbox', { name: 'B' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Aを削除' }));
+  first.unmount();
+
+  render(<App />);
+  expect(screen.queryByRole('checkbox', { name: 'A' })).toBeNull();
+  expect(screen.getByRole('checkbox', { name: 'B' }).checked).toBe(true);
+
+  // 復元後に追加したタスクが、既存のタスクと混ざらない
+  add('C');
+  expect(screen.getByRole('checkbox', { name: 'C' }).checked).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: 'Cを削除' }));
+  expect(screen.getByRole('checkbox', { name: 'B' })).toBeTruthy();
+});
+
+test('保存データが壊れていても起動できる', () => {
+  localStorage.setItem('task-board.tasks', '{壊れたデータ');
+  render(<App />);
+  expect(screen.getByText('タスクはまだありません。')).toBeTruthy();
 });

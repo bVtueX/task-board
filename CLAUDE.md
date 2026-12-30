@@ -7,7 +7,7 @@
 - プロジェクト名: task-board(タスクボード)
 - 内容: タスクの追加、完了・未完了の切り替え、削除ができるタスクボード。完了済みはグレーで表示します。
 - 技術構成: React 18 + Vite 5(JavaScript)。テストは Vitest と Testing Library。
-- データはメモリ上にだけ保持します(再読み込みで消えます)。
+- データはブラウザの localStorage(キー: `task-board.tasks`)に保存します。
 - 構成: `src/App.jsx`(画面と処理)、`src/index.css`(スタイル)、`src/App.test.jsx`(テスト)、`src/main.jsx`(起点)
 
 ## コマンド
